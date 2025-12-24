@@ -42,7 +42,7 @@ class UserController extends Controller
         User::create($validated);
 
         return redirect()->route('users.index')
-            ->with('success', 'User berhasil ditambahkan.');
+            ->with('success', 'User added successfully.');
     }
 
     public function edit(User $user)
@@ -69,18 +69,18 @@ class UserController extends Controller
         $user->update($validated);
 
         return redirect()->route('users.index')
-            ->with('success', 'User berhasil diperbarui.');
+            ->with('success', 'User updated successfully.');
     }
 
     public function destroy(User $user)
     {
         if ($user->id === auth()->id()) {
-            return back()->with('error', 'Anda tidak bisa menghapus akun sendiri.');
+            return back()->with('error', 'You cannot delete your own account.');
         }
 
         $user->delete();
 
         return redirect()->route('users.index')
-            ->with('success', 'User berhasil dihapus.');
+            ->with('success', 'User deleted successfully.');
     }
 }

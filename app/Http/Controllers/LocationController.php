@@ -43,7 +43,7 @@ class LocationController extends Controller
         Location::create($validated);
 
         return redirect()->route('locations.index')
-            ->with('success', 'Lokasi berhasil ditambahkan.');
+            ->with('success', 'Location added successfully.');
     }
 
     public function edit(Location $location)
@@ -73,22 +73,22 @@ class LocationController extends Controller
         $location->update($validated);
 
         return redirect()->route('locations.index')
-            ->with('success', 'Lokasi berhasil diperbarui.');
+            ->with('success', 'Location updated successfully.');
     }
 
     public function destroy(Location $location)
     {
         if ($location->facilities()->count() > 0) {
-            return back()->with('error', 'Lokasi tidak bisa dihapus karena masih memiliki fasilitas.');
+            return back()->with('error', 'Location cannot be deleted because it still has facilities.');
         }
 
         if ($location->children()->count() > 0) {
-            return back()->with('error', 'Lokasi tidak bisa dihapus karena masih memiliki sub-lokasi.');
+            return back()->with('error', 'Location cannot be deleted because it still has sub-locations.');
         }
 
         $location->delete();
 
         return redirect()->route('locations.index')
-            ->with('success', 'Lokasi berhasil dihapus.');
+            ->with('success', 'Location deleted successfully.');
     }
 }

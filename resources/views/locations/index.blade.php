@@ -1,21 +1,21 @@
 @extends('layouts.app')
 
-@section('title', 'Lokasi')
+@section('title', 'Locations')
 
 @section('content')
 <div class="space-y-6">
     <!-- Header -->
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-            <h1 class="text-2xl font-bold text-white">Lokasi</h1>
-            <p class="text-gray-400 mt-1">Kelola gedung, lantai, dan ruangan</p>
+            <h1 class="text-2xl font-bold text-white">Locations</h1>
+            <p class="text-gray-400 mt-1">Manage buildings, floors, and rooms</p>
         </div>
         <a href="{{ route('locations.create') }}"
            class="inline-flex items-center px-4 py-2 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white font-medium rounded-lg transition-all">
             <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
             </svg>
-            Tambah Lokasi
+            Add Location
         </a>
     </div>
 
@@ -25,12 +25,12 @@
         <table class="w-full">
             <thead class="bg-dark-700/50">
                 <tr>
-                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Kode</th>
-                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Nama</th>
-                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Tipe</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Code</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Name</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Type</th>
                     <th class="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Parent</th>
-                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Fasilitas</th>
-                    <th class="px-6 py-3 text-right text-xs font-medium text-gray-400 uppercase tracking-wider">Aksi</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Facilities</th>
+                    <th class="px-6 py-3 text-right text-xs font-medium text-gray-400 uppercase tracking-wider">Actions</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-gray-700/50">
@@ -60,10 +60,10 @@
                             </a>
                             @if($location->facilities_count == 0)
                             <form action="{{ route('locations.destroy', $location) }}" method="POST" class="inline"
-                                  onsubmit="return confirm('Yakin ingin menghapus lokasi ini?')">
+                                  onsubmit="return confirm('Are you sure you want to delete this location?')">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit" class="p-2 text-gray-400 hover:text-red-400 transition-colors" title="Hapus">
+                                <button type="submit" class="p-2 text-gray-400 hover:text-red-400 transition-colors" title="Delete">
                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
                                     </svg>
@@ -76,7 +76,7 @@
                 @empty
                 <tr>
                     <td colspan="6" class="px-6 py-12 text-center text-gray-500">
-                        Belum ada lokasi. <a href="{{ route('locations.create') }}" class="text-emerald-400 hover:underline">Tambah lokasi pertama</a>
+                        No locations yet. <a href="{{ route('locations.create') }}" class="text-emerald-400 hover:underline">Add first location</a>
                     </td>
                 </tr>
                 @endforelse

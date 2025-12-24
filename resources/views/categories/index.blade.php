@@ -1,21 +1,21 @@
 @extends('layouts.app')
 
-@section('title', 'Kategori')
+@section('title', 'Categories')
 
 @section('content')
 <div class="space-y-6">
     <!-- Header -->
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-            <h1 class="text-2xl font-bold text-white">Kategori Fasilitas</h1>
-            <p class="text-gray-400 mt-1">Kelola kategori untuk pengelompokan fasilitas</p>
+            <h1 class="text-2xl font-bold text-white">Facility Categories</h1>
+            <p class="text-gray-400 mt-1">Manage categories for facility grouping</p>
         </div>
         <a href="{{ route('categories.create') }}"
            class="inline-flex items-center px-4 py-2 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white font-medium rounded-lg transition-all">
             <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
             </svg>
-            Tambah Kategori
+            Add Category
         </a>
     </div>
 
@@ -25,11 +25,11 @@
         <table class="w-full">
             <thead class="bg-dark-700/50">
                 <tr>
-                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Kategori</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Category</th>
                     <th class="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Slug</th>
-                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Jumlah Fasilitas</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Facilities Count</th>
                     <th class="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Status</th>
-                    <th class="px-6 py-3 text-right text-xs font-medium text-gray-400 uppercase tracking-wider">Aksi</th>
+                    <th class="px-6 py-3 text-right text-xs font-medium text-gray-400 uppercase tracking-wider">Actions</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-gray-700/50">
@@ -56,13 +56,13 @@
                         <code class="text-gray-400 text-sm">{{ $category->slug }}</code>
                     </td>
                     <td class="px-6 py-4 text-gray-300">
-                        {{ $category->facilities_count }} fasilitas
+                        {{ $category->facilities_count }} facilities
                     </td>
                     <td class="px-6 py-4">
                         @if($category->is_active)
-                            <span class="px-2 py-1 text-xs rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">Aktif</span>
+                            <span class="px-2 py-1 text-xs rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">Active</span>
                         @else
-                            <span class="px-2 py-1 text-xs rounded-full bg-gray-500/20 text-gray-400 border border-gray-500/30">Nonaktif</span>
+                            <span class="px-2 py-1 text-xs rounded-full bg-gray-500/20 text-gray-400 border border-gray-500/30">Inactive</span>
                         @endif
                     </td>
                     <td class="px-6 py-4 text-right">
@@ -74,10 +74,10 @@
                             </a>
                             @if($category->facilities_count == 0)
                             <form action="{{ route('categories.destroy', $category) }}" method="POST" class="inline"
-                                  onsubmit="return confirm('Yakin ingin menghapus kategori ini?')">
+                                  onsubmit="return confirm('Are you sure you want to delete this category?')">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit" class="p-2 text-gray-400 hover:text-red-400 transition-colors" title="Hapus">
+                                <button type="submit" class="p-2 text-gray-400 hover:text-red-400 transition-colors" title="Delete">
                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
                                     </svg>
@@ -90,7 +90,7 @@
                 @empty
                 <tr>
                     <td colspan="5" class="px-6 py-12 text-center text-gray-500">
-                        Belum ada kategori. <a href="{{ route('categories.create') }}" class="text-emerald-400 hover:underline">Tambah kategori pertama</a>
+                        No categories yet. <a href="{{ route('categories.create') }}" class="text-emerald-400 hover:underline">Add first category</a>
                     </td>
                 </tr>
                 @endforelse

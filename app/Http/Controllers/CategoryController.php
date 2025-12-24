@@ -40,7 +40,7 @@ class CategoryController extends Controller
         Category::create($validated);
 
         return redirect()->route('categories.index')
-            ->with('success', 'Kategori berhasil ditambahkan.');
+            ->with('success', 'Category added successfully.');
     }
 
     public function edit(Category $category)
@@ -69,18 +69,18 @@ class CategoryController extends Controller
         $category->update($validated);
 
         return redirect()->route('categories.index')
-            ->with('success', 'Kategori berhasil diperbarui.');
+            ->with('success', 'Category updated successfully.');
     }
 
     public function destroy(Category $category)
     {
         if ($category->facilities()->count() > 0) {
-            return back()->with('error', 'Kategori tidak bisa dihapus karena masih memiliki fasilitas.');
+            return back()->with('error', 'Category cannot be deleted because it still has facilities.');
         }
 
         $category->delete();
 
         return redirect()->route('categories.index')
-            ->with('success', 'Kategori berhasil dihapus.');
+            ->with('success', 'Category deleted successfully.');
     }
 }

@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Dashboard') - {{ config('app.name', 'Fasilitas Sekolah') }}</title>
+    <title>@yield('title', 'Dashboard') - {{ config('app.name', 'School Facilities') }}</title>
 
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700" rel="stylesheet" />
@@ -32,7 +32,7 @@
                 <div class="flex justify-between h-16">
                     <div class="flex items-center space-x-8">
                         <a href="{{ route('dashboard') }}" class="text-xl font-bold bg-gradient-to-r from-indigo-400 via-emerald-400 to-teal-400 bg-clip-text text-transparent">
-                            Fasilitas Sekolah
+                            School Facilities
                         </a>
 
                         <!-- Navigation Links -->
@@ -43,7 +43,7 @@
                             </a>
                             <a href="{{ route('facilities.index') }}"
                                class="px-3 py-2 rounded-lg text-sm font-medium transition-colors {{ request()->routeIs('facilities.*') ? 'bg-white/10 text-white' : 'text-gray-400 hover:text-white hover:bg-white/5' }}">
-                                Fasilitas
+                                Facilities
                             </a>
                             <a href="{{ route('facilities.scanner') }}"
                                class="px-3 py-2 rounded-lg text-sm font-medium transition-colors {{ request()->routeIs('scanner') ? 'bg-white/10 text-white' : 'text-gray-400 hover:text-white hover:bg-white/5' }}">
@@ -52,11 +52,11 @@
                             @if(auth()->user()->isAdmin())
                             <a href="{{ route('categories.index') }}"
                                class="px-3 py-2 rounded-lg text-sm font-medium transition-colors {{ request()->routeIs('categories.*') ? 'bg-white/10 text-white' : 'text-gray-400 hover:text-white hover:bg-white/5' }}">
-                                Kategori
+                                Categories
                             </a>
                             <a href="{{ route('locations.index') }}"
                                class="px-3 py-2 rounded-lg text-sm font-medium transition-colors {{ request()->routeIs('locations.*') ? 'bg-white/10 text-white' : 'text-gray-400 hover:text-white hover:bg-white/5' }}">
-                                Lokasi
+                                Locations
                             </a>
                             <a href="{{ route('users.index') }}"
                                class="px-3 py-2 rounded-lg text-sm font-medium transition-colors {{ request()->routeIs('users.*') ? 'bg-white/10 text-white' : 'text-gray-400 hover:text-white hover:bg-white/5' }}">
@@ -64,7 +64,7 @@
                             </a>
                             <a href="{{ route('login-activities.index') }}"
                                class="px-3 py-2 rounded-lg text-sm font-medium transition-colors {{ request()->routeIs('login-activities.*') ? 'bg-white/10 text-white' : 'text-gray-400 hover:text-white hover:bg-white/5' }}">
-                                Riwayat Login
+                                Login History
                             </a>
                             @endif
                         </div>
@@ -94,13 +94,13 @@
             <div class="md:hidden border-t border-white/10 px-4 py-2">
                 <div class="flex space-x-2 overflow-x-auto">
                     <a href="{{ route('dashboard') }}" class="px-3 py-2 rounded-lg text-sm whitespace-nowrap {{ request()->routeIs('dashboard') ? 'bg-white/10 text-white' : 'text-gray-400' }}">Dashboard</a>
-                    <a href="{{ route('facilities.index') }}" class="px-3 py-2 rounded-lg text-sm whitespace-nowrap {{ request()->routeIs('facilities.*') ? 'bg-white/10 text-white' : 'text-gray-400' }}">Fasilitas</a>
+                    <a href="{{ route('facilities.index') }}" class="px-3 py-2 rounded-lg text-sm whitespace-nowrap {{ request()->routeIs('facilities.*') ? 'bg-white/10 text-white' : 'text-gray-400' }}">Facilities</a>
                     <a href="{{ route('facilities.scanner') }}" class="px-3 py-2 rounded-lg text-sm whitespace-nowrap {{ request()->routeIs('scanner') ? 'bg-white/10 text-white' : 'text-gray-400' }}">Scanner</a>
                     @if(auth()->user()->isAdmin())
-                    <a href="{{ route('categories.index') }}" class="px-3 py-2 rounded-lg text-sm whitespace-nowrap {{ request()->routeIs('categories.*') ? 'bg-white/10 text-white' : 'text-gray-400' }}">Kategori</a>
-                    <a href="{{ route('locations.index') }}" class="px-3 py-2 rounded-lg text-sm whitespace-nowrap {{ request()->routeIs('locations.*') ? 'bg-white/10 text-white' : 'text-gray-400' }}">Lokasi</a>
+                    <a href="{{ route('categories.index') }}" class="px-3 py-2 rounded-lg text-sm whitespace-nowrap {{ request()->routeIs('categories.*') ? 'bg-white/10 text-white' : 'text-gray-400' }}">Categories</a>
+                    <a href="{{ route('locations.index') }}" class="px-3 py-2 rounded-lg text-sm whitespace-nowrap {{ request()->routeIs('locations.*') ? 'bg-white/10 text-white' : 'text-gray-400' }}">Locations</a>
                     <a href="{{ route('users.index') }}" class="px-3 py-2 rounded-lg text-sm whitespace-nowrap {{ request()->routeIs('users.*') ? 'bg-white/10 text-white' : 'text-gray-400' }}">Users</a>
-                    <a href="{{ route('login-activities.index') }}" class="px-3 py-2 rounded-lg text-sm whitespace-nowrap {{ request()->routeIs('login-activities.*') ? 'bg-white/10 text-white' : 'text-gray-400' }}">Riwayat Login</a>
+                    <a href="{{ route('login-activities.index') }}" class="px-3 py-2 rounded-lg text-sm whitespace-nowrap {{ request()->routeIs('login-activities.*') ? 'bg-white/10 text-white' : 'text-gray-400' }}">Login History</a>
                     @endif
                 </div>
             </div>

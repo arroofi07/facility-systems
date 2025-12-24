@@ -8,8 +8,8 @@
     <div class="glass-card rounded-2xl p-6 md:p-8">
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div>
-                <h1 class="text-2xl font-bold text-white">Selamat Datang, {{ Auth::user()->name }}!</h1>
-                <p class="text-gray-400 mt-1">Kelola fasilitas sekolah dengan mudah</p>
+                <h1 class="text-2xl font-bold text-white">Welcome, {{ Auth::user()->name }}!</h1>
+                <p class="text-gray-400 mt-1">Manage school facilities easily</p>
             </div>
             <div class="flex gap-3">
                 <a href="{{ route('facilities.scanner') }}"
@@ -17,7 +17,7 @@
                     <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h2M4 12h2m14 0h2M6.343 6.343l1.414 1.414m10.486 10.486l1.414 1.414M6.343 17.657l-1.414 1.414M16 4v1"/>
                     </svg>
-                    Scan Fasilitas
+                    Scan Facility
                 </a>
                 @if(auth()->user()->isAdmin())
                 <a href="{{ route('facilities.create') }}"
@@ -25,7 +25,7 @@
                     <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
                     </svg>
-                    Tambah Fasilitas
+                    Add Facility
                 </a>
                 @endif
             </div>
@@ -37,7 +37,7 @@
         <div class="glass-card rounded-xl p-6">
             <div class="flex items-center justify-between">
                 <div>
-                    <p class="text-gray-400 text-sm">Total Fasilitas</p>
+                    <p class="text-gray-400 text-sm">Total Facilities</p>
                     <p class="text-3xl font-bold text-white mt-1">{{ $stats['total_facilities'] }}</p>
                 </div>
                 <div class="w-12 h-12 bg-emerald-500/20 rounded-xl flex items-center justify-center">
@@ -51,7 +51,7 @@
         <div class="glass-card rounded-xl p-6">
             <div class="flex items-center justify-between">
                 <div>
-                    <p class="text-gray-400 text-sm">Kategori</p>
+                    <p class="text-gray-400 text-sm">Categories</p>
                     <p class="text-3xl font-bold text-white mt-1">{{ $stats['total_categories'] }}</p>
                 </div>
                 <div class="w-12 h-12 bg-blue-500/20 rounded-xl flex items-center justify-center">
@@ -65,7 +65,7 @@
         <div class="glass-card rounded-xl p-6">
             <div class="flex items-center justify-between">
                 <div>
-                    <p class="text-gray-400 text-sm">Lokasi</p>
+                    <p class="text-gray-400 text-sm">Locations</p>
                     <p class="text-3xl font-bold text-white mt-1">{{ $stats['total_locations'] }}</p>
                 </div>
                 <div class="w-12 h-12 bg-purple-500/20 rounded-xl flex items-center justify-center">
@@ -80,7 +80,7 @@
         <div class="glass-card rounded-xl p-6">
             <div class="flex items-center justify-between">
                 <div>
-                    <p class="text-gray-400 text-sm">Perlu Perhatian</p>
+                    <p class="text-gray-400 text-sm">Needs Attention</p>
                     <p class="text-3xl font-bold text-white mt-1">{{ $stats['needs_attention'] }}</p>
                 </div>
                 <div class="w-12 h-12 bg-orange-500/20 rounded-xl flex items-center justify-center">
@@ -95,7 +95,7 @@
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <!-- By Category -->
         <div class="glass-card rounded-xl p-6">
-            <h2 class="text-lg font-semibold text-white mb-4">Fasilitas per Kategori</h2>
+            <h2 class="text-lg font-semibold text-white mb-4">Facilities by Category</h2>
             @if($stats['by_category']->count() > 0)
             <div class="space-y-3">
                 @foreach($stats['by_category'] as $category)
@@ -109,23 +109,23 @@
                 @endforeach
             </div>
             @else
-            <p class="text-gray-500 text-center py-8">Belum ada data kategori</p>
+            <p class="text-gray-500 text-center py-8">No category data yet</p>
             @endif
         </div>
 
         <!-- By Condition -->
         <div class="glass-card rounded-xl p-6">
-            <h2 class="text-lg font-semibold text-white mb-4">Kondisi Fasilitas</h2>
+            <h2 class="text-lg font-semibold text-white mb-4">Facility Conditions</h2>
             @if($stats['by_condition']->count() > 0)
             <div class="space-y-3">
                 @php
                     $conditions = [
-                        'excellent' => ['label' => 'Sangat Baik', 'color' => 'bg-green-500'],
-                        'good' => ['label' => 'Baik', 'color' => 'bg-blue-500'],
-                        'fair' => ['label' => 'Cukup', 'color' => 'bg-yellow-500'],
-                        'poor' => ['label' => 'Kurang Baik', 'color' => 'bg-orange-500'],
-                        'damaged' => ['label' => 'Rusak', 'color' => 'bg-red-500'],
-                        'disposed' => ['label' => 'Dihapuskan', 'color' => 'bg-gray-500'],
+                        'excellent' => ['label' => 'Excellent', 'color' => 'bg-green-500'],
+                        'good' => ['label' => 'Good', 'color' => 'bg-blue-500'],
+                        'fair' => ['label' => 'Fair', 'color' => 'bg-yellow-500'],
+                        'poor' => ['label' => 'Poor', 'color' => 'bg-orange-500'],
+                        'damaged' => ['label' => 'Damaged', 'color' => 'bg-red-500'],
+                        'disposed' => ['label' => 'Disposed', 'color' => 'bg-gray-500'],
                     ];
                     $total = $stats['by_condition']->sum();
                 @endphp
@@ -142,7 +142,7 @@
                 @endforeach
             </div>
             @else
-            <p class="text-gray-500 text-center py-8">Belum ada data fasilitas</p>
+            <p class="text-gray-500 text-center py-8">No facility data yet</p>
             @endif
         </div>
     </div>
@@ -150,8 +150,8 @@
     <!-- Recent Facilities -->
     <div class="glass-card rounded-xl p-6">
         <div class="flex items-center justify-between mb-4">
-            <h2 class="text-lg font-semibold text-white">Fasilitas Terbaru</h2>
-            <a href="{{ route('facilities.index') }}" class="text-emerald-400 hover:text-emerald-300 text-sm">Lihat Semua →</a>
+            <h2 class="text-lg font-semibold text-white">Recent Facilities</h2>
+            <a href="{{ route('facilities.index') }}" class="text-emerald-400 hover:text-emerald-300 text-sm">View All →</a>
         </div>
 
         @if($stats['recent_facilities']->count() > 0)
@@ -159,11 +159,11 @@
             <table class="w-full">
                 <thead>
                     <tr class="text-left text-gray-500 text-sm">
-                        <th class="pb-3 font-medium">Nama</th>
-                        <th class="pb-3 font-medium">Kode</th>
-                        <th class="pb-3 font-medium">Kategori</th>
-                        <th class="pb-3 font-medium">Lokasi</th>
-                        <th class="pb-3 font-medium">Kondisi</th>
+                        <th class="pb-3 font-medium">Name</th>
+                        <th class="pb-3 font-medium">Code</th>
+                        <th class="pb-3 font-medium">Category</th>
+                        <th class="pb-3 font-medium">Location</th>
+                        <th class="pb-3 font-medium">Condition</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-gray-700/50">
@@ -194,9 +194,9 @@
             <svg class="w-12 h-12 mx-auto text-gray-600 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
             </svg>
-            <p class="text-gray-500 mb-4">Belum ada fasilitas terdaftar</p>
+            <p class="text-gray-500 mb-4">No facilities registered yet</p>
             @if(auth()->user()->isAdmin())
-            <a href="{{ route('facilities.create') }}" class="text-emerald-400 hover:underline">Tambah fasilitas pertama →</a>
+            <a href="{{ route('facilities.create') }}" class="text-emerald-400 hover:underline">Add first facility →</a>
             @endif
         </div>
         @endif

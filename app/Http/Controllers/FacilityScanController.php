@@ -26,7 +26,7 @@ class FacilityScanController extends Controller
         }
 
         return redirect()->route('facilities.scanner')
-            ->with('error', "Fasilitas dengan kode '{$code}' tidak ditemukan.");
+            ->with('error', "Facility with code '{$code}' not found.");
     }
 
     public function lookup(string $code)
@@ -58,7 +58,7 @@ class FacilityScanController extends Controller
         return response()->json([
             'found' => false,
             'code' => $code,
-            'message' => 'Fasilitas tidak ditemukan',
+            'message' => 'Facility not found',
             'create_url' => auth()->user()->isAdmin()
                 ? route('facilities.create', ['barcode' => $code])
                 : null,

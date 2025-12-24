@@ -40,8 +40,8 @@
 <div class="max-w-3xl mx-auto space-y-6">
     <!-- Header -->
     <div class="text-center">
-        <h1 class="text-2xl font-bold text-white">Scanner Fasilitas</h1>
-        <p class="text-gray-400 mt-1">Scan barcode atau QR Code fasilitas</p>
+        <h1 class="text-2xl font-bold text-white">Facility Scanner</h1>
+        <p class="text-gray-400 mt-1">Scan facility barcode or QR Code</p>
     </div>
 
     <!-- Scan Mode Toggle -->
@@ -51,13 +51,13 @@
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
             </svg>
-            Kamera
+            Camera
         </button>
         <button id="btn-manual" class="px-6 py-3 bg-dark-700 text-gray-300 font-medium rounded-lg border border-gray-700 hover:bg-dark-600 transition-all">
             <svg class="w-5 h-5 inline-block mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
             </svg>
-            Input Manual
+            Manual Input
         </button>
     </div>
 
@@ -65,7 +65,7 @@
     <div id="camera-mode" class="glass-card rounded-xl p-6">
         <div id="reader"></div>
         <p class="text-center text-gray-500 text-sm mt-4">
-            Arahkan kamera ke barcode atau QR Code fasilitas
+            Point camera to facility barcode or QR Code
         </p>
     </div>
 
@@ -73,17 +73,17 @@
     <div id="manual-mode" class="glass-card rounded-xl p-6 hidden">
         <form id="manual-form" class="space-y-4">
             <div>
-                <label for="code-input" class="block text-sm font-medium text-gray-300 mb-2">Kode Fasilitas</label>
+                <label for="code-input" class="block text-sm font-medium text-gray-300 mb-2">Facility Code</label>
                 <input type="text" id="code-input"
                        class="w-full px-4 py-3 bg-dark-700 border border-gray-700 rounded-lg text-white text-lg placeholder-gray-500 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500"
-                       placeholder="Scan atau ketik kode..."
+                       placeholder="Scan or type code..."
                        autofocus>
                 <p class="text-gray-500 text-sm mt-2">
-                    Gunakan barcode scanner USB atau ketik kode secara manual
+                    Use USB barcode scanner or type code manually
                 </p>
             </div>
             <button type="submit" class="w-full px-4 py-3 bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-medium rounded-lg hover:from-emerald-600 hover:to-teal-600 transition-all">
-                Cari Fasilitas
+                Search Facility
             </button>
         </form>
     </div>
@@ -111,10 +111,10 @@
             </div>
             <div class="flex gap-3 mt-6">
                 <a id="result-link" href="#" class="flex-1 text-center px-4 py-2 bg-emerald-500/20 text-emerald-400 rounded-lg hover:bg-emerald-500/30 transition-colors border border-emerald-500/30">
-                    Lihat Detail
+                    View Details
                 </a>
                 <button id="scan-again" class="px-4 py-2 bg-dark-700 text-gray-300 rounded-lg hover:bg-dark-600 transition-colors border border-gray-700">
-                    Scan Lagi
+                    Scan Again
                 </button>
             </div>
         </div>
@@ -127,19 +127,19 @@
                     </svg>
                 </div>
                 <div class="flex-1">
-                    <h3 class="text-xl font-bold text-white">Fasilitas Tidak Ditemukan</h3>
-                    <p id="not-found-code" class="text-gray-400 mt-1">Kode: <span class="font-mono text-yellow-400"></span></p>
-                    <p class="text-gray-500 text-sm mt-2">Fasilitas dengan kode ini belum terdaftar dalam sistem.</p>
+                    <h3 class="text-xl font-bold text-white">Facility Not Found</h3>
+                    <p id="not-found-code" class="text-gray-400 mt-1">Code: <span class="font-mono text-yellow-400"></span></p>
+                    <p class="text-gray-500 text-sm mt-2">Facility with this code is not registered in the system.</p>
                 </div>
             </div>
             <div class="flex gap-3 mt-6">
                 @if(auth()->user()->isAdmin())
                 <a id="create-link" href="#" class="flex-1 text-center px-4 py-2 bg-emerald-500/20 text-emerald-400 rounded-lg hover:bg-emerald-500/30 transition-colors border border-emerald-500/30">
-                    Daftarkan Fasilitas
+                    Register Facility
                 </a>
                 @endif
                 <button id="scan-again-2" class="flex-1 px-4 py-2 bg-dark-700 text-gray-300 rounded-lg hover:bg-dark-600 transition-colors border border-gray-700">
-                    Scan Lagi
+                    Scan Again
                 </button>
             </div>
         </div>
@@ -270,7 +270,7 @@ document.addEventListener('DOMContentLoaded', function() {
             document.getElementById('result-name').textContent = data.facility.name;
             document.getElementById('result-code').textContent = data.facility.asset_code;
             document.getElementById('result-category').textContent = data.facility.category;
-            document.getElementById('result-location').textContent = data.facility.location || 'Lokasi belum ditentukan';
+            document.getElementById('result-location').textContent = data.facility.location || 'Location not set';
 
             const conditionEl = document.getElementById('result-condition');
             conditionEl.textContent = data.facility.condition_label;

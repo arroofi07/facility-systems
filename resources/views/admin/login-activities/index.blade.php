@@ -1,14 +1,14 @@
 @extends('layouts.app')
 
-@section('title', 'Riwayat Login')
+@section('title', 'Login History')
 
 @section('content')
 <div class="space-y-6">
     <!-- Header -->
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-            <h1 class="text-2xl font-bold text-white">Riwayat Login</h1>
-            <p class="text-gray-400 mt-1">Monitor aktivitas login user</p>
+            <h1 class="text-2xl font-bold text-white">Login History</h1>
+            <p class="text-gray-400 mt-1">Monitor user login activity</p>
         </div>
     </div>
 
@@ -18,7 +18,7 @@
             <div class="flex-1">
                 <label for="user_id" class="block text-sm font-medium text-gray-400 mb-1">User</label>
                 <select name="user_id" id="user_id" class="w-full px-4 py-2 bg-dark-700 border border-gray-600 rounded-lg text-white focus:ring-2 focus:ring-emerald-500 focus:border-transparent">
-                    <option value="">Semua User</option>
+                    <option value="">All Users</option>
                     @foreach($users as $user)
                     <option value="{{ $user->id }}" {{ request('user_id') == $user->id ? 'selected' : '' }}>
                         {{ $user->name }}
@@ -27,12 +27,12 @@
                 </select>
             </div>
             <div class="flex-1">
-                <label for="action" class="block text-sm font-medium text-gray-400 mb-1">Aktivitas</label>
+                <label for="action" class="block text-sm font-medium text-gray-400 mb-1">Activity</label>
                 <select name="action" id="action" class="w-full px-4 py-2 bg-dark-700 border border-gray-600 rounded-lg text-white focus:ring-2 focus:ring-emerald-500 focus:border-transparent">
-                    <option value="">Semua Aktivitas</option>
+                    <option value="">All Activities</option>
                     <option value="login" {{ request('action') == 'login' ? 'selected' : '' }}>Login</option>
                     <option value="logout" {{ request('action') == 'logout' ? 'selected' : '' }}>Logout</option>
-                    <option value="failed" {{ request('action') == 'failed' ? 'selected' : '' }}>Gagal Login</option>
+                    <option value="failed" {{ request('action') == 'failed' ? 'selected' : '' }}>Failed Login</option>
                 </select>
             </div>
             <div class="flex items-end gap-2">
@@ -55,9 +55,9 @@
             <thead class="bg-dark-700/50">
                 <tr>
                     <th class="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">User</th>
-                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Aktivitas</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Activity</th>
                                         <th class="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Browser</th>
-                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Waktu</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Time</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-gray-700/50">
@@ -84,7 +84,7 @@
                             $labels = [
                                 'login' => 'Login',
                                 'logout' => 'Logout',
-                                'failed' => 'Gagal Login',
+                                'failed' => 'Failed Login',
                             ];
                         @endphp
                         <span class="px-2 py-1 text-xs rounded-full {{ $badgeClasses[$activity->action] ?? 'bg-gray-500/20 text-gray-400' }}">
@@ -103,7 +103,7 @@
                 @empty
                 <tr>
                     <td colspan="4" class="px-6 py-12 text-center text-gray-500">
-                        Belum ada aktivitas login.
+                        No login activity yet.
                     </td>
                 </tr>
                 @endforelse

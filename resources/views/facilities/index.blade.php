@@ -1,14 +1,14 @@
 @extends('layouts.app')
 
-@section('title', 'Daftar Fasilitas')
+@section('title', 'Facilities List')
 
 @section('content')
 <div class="space-y-6">
     <!-- Header -->
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-            <h1 class="text-2xl font-bold text-white">Daftar Fasilitas</h1>
-            <p class="text-gray-400 mt-1">Kelola semua fasilitas sekolah</p>
+            <h1 class="text-2xl font-bold text-white">Facilities List</h1>
+            <p class="text-gray-400 mt-1">Manage all school facilities</p>
         </div>
         <div class="flex items-center gap-2">
             <a href="{{ route('facilities.bulk-labels', request()->only(['category', 'location', 'condition'])) }}"
@@ -16,7 +16,7 @@
                 <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
                 </svg>
-                Cetak Semua Label
+                Print All Labels
             </a>
             @can('create', App\Models\Facility::class)
             <a href="{{ route('facilities.create') }}"
@@ -24,7 +24,7 @@
                 <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
                 </svg>
-                Tambah Fasilitas
+                Add Facility
             </a>
             @endcan
         </div>
@@ -35,12 +35,12 @@
         <form method="GET" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
             <div>
                 <input type="text" name="search" value="{{ request('search') }}"
-                       placeholder="Cari nama, kode, brand..."
+                       placeholder="Search name, code, brand..."
                        class="w-full px-4 py-2 bg-dark-700 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500">
             </div>
             <div>
                 <select name="category" class="w-full px-4 py-2 bg-dark-700 border border-gray-700 rounded-lg text-white focus:border-emerald-500">
-                    <option value="">Semua Kategori</option>
+                    <option value="">All Categories</option>
                     @foreach($categories as $category)
                         <option value="{{ $category->id }}" {{ request('category') == $category->id ? 'selected' : '' }}>
                             {{ $category->name }}
@@ -50,7 +50,7 @@
             </div>
             <div>
                 <select name="location" class="w-full px-4 py-2 bg-dark-700 border border-gray-700 rounded-lg text-white focus:border-emerald-500">
-                    <option value="">Semua Lokasi</option>
+                    <option value="">All Locations</option>
                     @foreach($locations as $location)
                         <option value="{{ $location->id }}" {{ request('location') == $location->id ? 'selected' : '' }}>
                             {{ $location->code }} - {{ $location->name }}
@@ -60,7 +60,7 @@
             </div>
             <div>
                 <select name="condition" class="w-full px-4 py-2 bg-dark-700 border border-gray-700 rounded-lg text-white focus:border-emerald-500">
-                    <option value="">Semua Kondisi</option>
+                    <option value="">All Conditions</option>
                     @foreach($conditions as $condition)
                         <option value="{{ $condition->value }}" {{ request('condition') == $condition->value ? 'selected' : '' }}>
                             {{ $condition->label() }}
@@ -85,12 +85,12 @@
             <table class="w-full">
                 <thead class="bg-dark-700/50">
                     <tr>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Fasilitas</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Kode</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Kategori</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Lokasi</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Kondisi</th>
-                        <th class="px-6 py-3 text-right text-xs font-medium text-gray-400 uppercase tracking-wider">Aksi</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Facility</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Code</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Category</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Location</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Condition</th>
+                        <th class="px-6 py-3 text-right text-xs font-medium text-gray-400 uppercase tracking-wider">Actions</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-gray-700/50">
@@ -133,7 +133,7 @@
                         </td>
                         <td class="px-6 py-4 text-right">
                             <div class="flex items-center justify-end space-x-2">
-                                <a href="{{ route('facilities.show', $facility) }}" class="p-2 text-gray-400 hover:text-white transition-colors" title="Lihat Detail">
+                                <a href="{{ route('facilities.show', $facility) }}" class="p-2 text-gray-400 hover:text-white transition-colors" title="View Details">
                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
@@ -155,9 +155,9 @@
                             <svg class="w-12 h-12 mx-auto mb-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
                             </svg>
-                            <p>Belum ada fasilitas</p>
+                            <p>No facilities yet</p>
                             @can('create', App\Models\Facility::class)
-                            <a href="{{ route('facilities.create') }}" class="text-emerald-400 hover:underline mt-2 inline-block">Tambah fasilitas pertama</a>
+                            <a href="{{ route('facilities.create') }}" class="text-emerald-400 hover:underline mt-2 inline-block">Add first facility</a>
                             @endcan
                         </td>
                     </tr>

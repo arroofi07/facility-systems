@@ -103,7 +103,7 @@ class FacilityController extends Controller
         ]);
 
         return redirect()->route('facilities.show', $facility)
-            ->with('success', 'Fasilitas berhasil ditambahkan.');
+            ->with('success', 'Facility added successfully.');
     }
 
     public function show(Facility $facility)
@@ -180,7 +180,7 @@ class FacilityController extends Controller
         }
 
         return redirect()->route('facilities.show', $facility)
-            ->with('success', 'Fasilitas berhasil diperbarui.');
+            ->with('success', 'Facility updated successfully.');
     }
 
     public function destroy(Facility $facility)
@@ -194,7 +194,7 @@ class FacilityController extends Controller
         $facility->delete();
 
         return redirect()->route('facilities.index')
-            ->with('success', 'Fasilitas berhasil dihapus.');
+            ->with('success', 'Facility deleted successfully.');
     }
 
     public function updateCondition(Request $request, Facility $facility)
@@ -224,12 +224,12 @@ class FacilityController extends Controller
         if ($request->expectsJson()) {
             return response()->json([
                 'success' => true,
-                'message' => 'Kondisi berhasil diperbarui.',
+                'message' => 'Condition updated successfully.',
                 'condition' => $validated['condition'],
             ]);
         }
 
-        return back()->with('success', 'Kondisi fasilitas berhasil diperbarui.');
+        return back()->with('success', 'Facility condition updated successfully.');
     }
 
     public function printLabel(Facility $facility)

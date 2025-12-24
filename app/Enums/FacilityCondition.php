@@ -14,12 +14,12 @@ enum FacilityCondition: string
     public function label(): string
     {
         return match($this) {
-            self::Excellent => 'Sangat Baik',
-            self::Good => 'Baik',
-            self::Fair => 'Cukup',
-            self::Poor => 'Kurang Baik',
-            self::Damaged => 'Rusak',
-            self::Disposed => 'Dihapuskan',
+            self::Excellent => 'Excellent',
+            self::Good => 'Good',
+            self::Fair => 'Fair',
+            self::Poor => 'Poor',
+            self::Damaged => 'Damaged',
+            self::Disposed => 'Disposed',
         };
     }
 

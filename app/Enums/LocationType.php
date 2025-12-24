@@ -12,9 +12,9 @@ enum LocationType: string
     public function label(): string
     {
         return match($this) {
-            self::Building => 'Gedung',
-            self::Floor => 'Lantai',
-            self::Room => 'Ruangan',
+            self::Building => 'Building',
+            self::Floor => 'Floor',
+            self::Room => 'Room',
             self::Area => 'Area',
         };
     }
