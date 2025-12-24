@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(php artisan:*)",
+      "Bash(composer require:*)",
+      "Bash(composer config:*)",
+      "Bash(mkdir:*)",
+      "Bash(cat:*)",
+      "Bash(findstr:*)",
+      "Bash(xargs cat:*)",
+      "Bash(find:*)"
+    ]
+  }
+}
